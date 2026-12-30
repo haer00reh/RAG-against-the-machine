@@ -1,11 +1,11 @@
-from chunking.chunk_utils import ChunkUtils
-from chunking.md_chunking import MdChunking
-from chunking.py_chunking import PyChunking
 from ingestion import Ingestion
 
 ing = Ingestion()
 
 ing.collect_paths()
-print(ing.md_paths)
-print("\n\n\n\n\n\n")
-print(ing.py_paths)
+ing.chunk_files()
+mds = ing.md_chunks
+pys = ing.py_chunks
+md_keys = list(mds.keys())
+py_keys = list(pys.keys())
+print(py_keys)
