@@ -56,6 +56,33 @@ wheels = [
 ]
 
 [[package]]
+name = "bm25s"
+version = "0.3.18"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a6/37/5b0b08cdaac7b9da41dc14c491600d141ee1030ad7b4b1ed27589310a05f/bm25s-0.3.18.tar.gz", hash = "sha256:90854da34dd98c65410fc7589328465dcc77cc9c20e61f5af37f48e028268b82", size = 84939, upload-time = "2026-12-28T18:39:45.291Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/aa/c3/b8d2cbc062bd14b725c01cd3463e2b511e20237cdbbc3a35ed425af01ad1/bm25s-0.3.18-py3-none-any.whl", hash = "sha256:a1add8554e44ff9b7a4696d8917da5c3a3c7026e0618e15a45793d28b3cbb25a", size = 78022, upload-time = "2026-12-28T18:39:44.084Z" },
+]
+
+[[package]]
+name = "chonkie"
+version = "2.0.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/47/46/b5c50fbe0527e8f7f2059082bd052eb6ab6280b1763bfd9b2724a1560dec/chonkie-2.0.0.tar.gz", hash = "sha256:55ddb37c80e1c313893d1f99bf675b8531bbd61ee7a466b6abeef07ea8ebfddc", size = 1470304, upload-time = "2026-12-30T10:31:55.87Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4b/e1/a629bbde5656f18ec4db88846323aa7aab0a0787f7eeef8cc88402d64aa9/chonkie-2.0.0-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:26ff5ee9409491960d8d50c3e1ff75571d38f1d62ab7a57ac4f88856bd4cb8bd", size = 1990764, upload-time = "2026-12-30T10:31:50.289Z" },
+    { url = "https://files.pythonhosted.org/packages/15/30/06ae566c63f815cd15da6390c77850a3655398f4a68c488bf86aba8b1a6e/chonkie-2.0.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:3ab215621945a11de5940a53aff6bc225db9f746d7df2f8528c55b2bbd6572ea", size = 1803784, upload-time = "2026-12-30T10:31:51.551Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/8a/1d390e3219540564388f1f40c68ea92cd16c0c298c0199320c8d94e53ed9/chonkie-2.0.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:34b01c7ac704b4f2979acff968048a5465963d019cd434646ed9e72c6c3fb72e", size = 2082032, upload-time = "2026-12-30T10:31:52.524Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/f0/9d307632c3cb51aaa9a3d8790d99a7c55df47f1bd029f119f1ad67648052/chonkie-2.0.0-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:4d2fefc354566bf696307d803736195b373674e8db216cc274efbcc822dca1a8", size = 1896352, upload-time = "2026-12-30T10:31:53.554Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/ce/db298bfb1910fe5af7d1169b31475fc799a6fa88d32ab42f23c550ba5efe/chonkie-2.0.0-cp310-abi3-win_amd64.whl", hash = "sha256:63e48b4792665b845e544f0319b184f8319e72ae97875e1e60accbc16bb2ffa1", size = 2016684, upload-time = "2026-12-30T10:31:54.592Z" },
+]
+
+[[package]]
 name = "click"
 version = "8.5.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1620,6 +1647,8 @@ name = "rag-against-the-machine"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "bm25s" },
+    { name = "chonkie" },
     { name = "fire" },
     { name = "pydantic" },
     { name = "torch", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -1631,6 +1660,8 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "bm25s", specifier = ">=0.3.17" },
+    { name = "chonkie", specifier = ">=2.0.0" },
     { name = "fire", specifier = ">=0.6.0" },
     { name = "pydantic", specifier = ">=2.0" },
     { name = "torch", specifier = ">=2.2" },

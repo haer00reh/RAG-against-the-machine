@@ -24,7 +24,7 @@ endif
 	uv sync
 
 run:
-	uv run python -m src
+	uv run python src/__main__.py
 
 debug:
 	uv run python -m pdb -m src

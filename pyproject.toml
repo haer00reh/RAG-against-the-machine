@@ -5,10 +5,12 @@ description = "RAG pipeline over the vLLM codebase using BM25 and Qwen/Qwen3-0.6
 requires-python = ">=3.10"
 dependencies = [
     "fire>=0.6.0",
+    "chonkie>=2.0.0",
     "pydantic>=2.0",
     "torch>=2.2",
     "tqdm>=4.66",
     "transformers>=4.51.0",
+    "bm25s>=0.3.17",
 ]
 
 [tool.uv]

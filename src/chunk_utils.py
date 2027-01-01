@@ -8,7 +8,7 @@ from chonkie import CodeChunker
 from pydantic import BaseModel, ConfigDict, model_validator
 
 DEFAULT_MAX_CHUNK_SIZE = 2000
-DEFAULT_CHUNK_OVERLAP = 200
+DEFAULT_CHUNK_OVERLAP = 500
 
 ChunkKind = Literal["python", "markdown", "text"]
 
@@ -69,16 +69,22 @@ class ChunkUtils:
             chunk_type: ChunkKind = "python"
         elif suffix in {".md", ".mdx", ".markdown"}:
             language = "markdown"
-            chunk_type = "markdown"
+            chunk_type: ChunkKind = "markdown"
         else:
             language = "markdown"
-            chunk_type = "text"
+            chunk_type: ChunkKind = "text"
 
-        safe_overlap = min(max(overlap, 0), max_chunk_size // 2)
+        if overlap < 0:
+            safe_overlap = max_chunk_size // 2
+        elif overlap >= max_chunk_size:
+            safe_overlap = max_chunk_size // 2
+        else:
+            safe_overlap = overlap
+
         chonkie_chunks = _get_chunker(
             language,
             max_chunk_size,
-            safe_overlap,
+            safe_overlap, 
         ).chunk(raw_text)
 
         return [
